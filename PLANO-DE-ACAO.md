@@ -53,6 +53,7 @@ Direção: azul de tablado, branco de giz e placar escuro com a nota em amarelo.
 - **Componentes:** `extras/visual.css`, carregado depois dos estilos originais.
 - **Letras:** Archivo larga nos títulos, Saira Condensed nos números e rótulos.
 - **Acrobacia da tela inicial:** desenhada por código em `acroArt()`. Cada linha de `poses` é um quadro; mude os ângulos para criar outro elemento.
+- **Card de compartilhar:** story 1080 × 1920 em `svgCardMarkup()`, com as fontes embutidas na imagem (sem internet, usa a fonte do aparelho).
 - **Movimento:** só na abertura, na revelação da nota, na troca de posição do ranking e no pódio. Respeita "reduzir movimento".
 
 ## Próximas etapas
