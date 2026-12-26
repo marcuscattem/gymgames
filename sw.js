@@ -4,7 +4,7 @@
 const APP = "gymgames-app-v1", IMG = "gymgames-img-v1", CDN = "gymgames-cdn-v1";
 const SHELL = [
   "./", "index.html", "fantasy_gymnastics_royale.html", "codigo-data.js", "quiz-video-catalog.js", "catalogo-movimentos.js",
-  "extras/extras.js", "extras/i18n.js", "extras/camera.js", "extras/extras.css", "vendor/tailwind.css", "vendor/driver.css", "vendor/driver.iife.js", "vendor/ts-fsrs.umd.js", "vendor/minisearch.umd.js", "vendor/confetti.browser.js", "vendor/zzfx.js",
+  "extras/extras.js", "extras/i18n.js", "extras/camera.js", "extras/extras.css", "extras/visual.css", "vendor/tailwind.css", "vendor/driver.css", "vendor/driver.iife.js", "vendor/ts-fsrs.umd.js", "vendor/minisearch.umd.js", "vendor/confetti.browser.js", "vendor/zzfx.js",
   "manifest.webmanifest", "icons/icon-192.png"
 ];
 const CDN_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];

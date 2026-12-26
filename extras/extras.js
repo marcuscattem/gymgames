@@ -108,7 +108,7 @@
   const celebrated = new WeakSet();
   function burst(rank = 1) {
     if (!window.confetti) return;
-    const colors = [["#c99700", "#ffd95a", "#0e6d66"], ["#98a2ac", "#dfe5ea", "#0e6d66"], ["#b06a2c", "#e0a36d", "#0e6d66"]][rank - 1];
+    const colors = [["#c99700", "#ffd95a", "#2440c8"], ["#98a2ac", "#dfe5ea", "#2440c8"], ["#b06a2c", "#e0a36d", "#2440c8"]][rank - 1];
     const base = { disableForReducedMotion: true, colors, zIndex: 60, particleCount: rank === 1 ? 90 : 50, spread: 65, ticks: 180 };
     window.confetti({ ...base, origin: { x: .15, y: .7 }, angle: 60 });
     window.confetti({ ...base, origin: { x: .85, y: .7 }, angle: 120 });
@@ -379,7 +379,7 @@
   function cameraView() {
     camOff(); G.state.view = "camera"; G.setPhase("setup", `${G.icon("star")} ${w("camTitle")}`);
     document.getElementById("app").innerHTML = `<section class="screen"><div class="panel p-4 md:p-6 cam">
-      <div class="codex-top"><div><p class="kicker">Beta</p><h1 class="mt-1 display text-3xl md:text-4xl">${w("camTitle")}</h1></div><button class="btn btn-secondary" data-act="backToSetup">${G.icon("arrow")} ${w("back")}</button></div>
+      <div class="codex-top"><div><p class="kicker">Beta</p><h1 class="mt-1 display text-3xl md:text-4xl">${w("camTitle")}</h1></div><button class="btn btn-secondary" data-act="backToSetup">${G.icon("back")} ${w("back")}</button></div>
       <p class="sub mt-2">${w("camIntro")}</p>
       <div class="qchips mt-3">${Object.keys(w("poses")).map((k) => `<button class="qchip ${cam.pose === k ? "active" : ""}" aria-pressed="${cam.pose === k}" data-act="camPose" data-val="${k}">${w("poses")[k]}</button>`).join("")}</div>
       <p class="hint mt-2">${w("poseTips")[cam.pose]} <b id="camBest">${poseBest()}</b></p>
