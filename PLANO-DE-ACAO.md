@@ -45,6 +45,16 @@ Não encontrei no GitHub um simulador aberto de ginástica artística com nota D
 - [x] **Tailwind compilado**: 9 KB no lugar de um script de 400 KB. Estilos comparados com o CDN em 18 telas, no celular e no computador, sem diferença.
 - [x] **Correção**: trocar o idioma na Carreira não leva mais à tela inicial.
 
+## Identidade visual
+
+Direção: azul de tablado, branco de giz e placar escuro com a nota em amarelo.
+
+- **Cores:** variáveis em `:root` no HTML (claro e escuro). `--accent` é o azul de ação; o amarelo fica para nota e quiz.
+- **Componentes:** `extras/visual.css`, carregado depois dos estilos originais.
+- **Letras:** Archivo larga nos títulos, Saira Condensed nos números e rótulos.
+- **Acrobacia da tela inicial:** desenhada por código em `acroArt()`. Cada linha de `poses` é um quadro; mude os ângulos para criar outro elemento.
+- **Movimento:** só na abertura, na revelação da nota, na troca de posição do ranking e no pódio. Respeita "reduzir movimento".
+
 ## Próximas etapas
 
 1. **Calibrar o laboratório de posições** com ginastas de verdade. As faixas de desconto seguem a ideia do Código, com margem para a imprecisão da câmera, e ainda não foram comparadas com a nota de um árbitro.

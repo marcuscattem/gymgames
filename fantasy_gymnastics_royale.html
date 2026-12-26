@@ -6,31 +6,31 @@
   <title>GymGames · Simulação Olímpica</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Saira+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icons/icon-192.png">
   <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <meta name="theme-color" content="#0e6d66">
+  <meta name="theme-color" content="#2440c8">
   <style>
     :root {
       color-scheme: light;
-      --bg:#f2efe6; --bg-2:#e8e2d3; --text:#181b1c; --muted:#5f6669;
-      --surface:#fffdf8; --surface-2:#f5f1e6; --surface-3:#efe9da;
-      --line:#ddd6c6; --strong-line:#c3b9a4;
-      --accent:#0e6d66; --accent-soft:#0e6d661a; --accent-2:#c2410c; --accent-3:#a67c00;
+      --bg:#edf0f7; --bg-2:#e2e7f2; --text:#10162e; --muted:#525b78;
+      --surface:#ffffff; --surface-2:#f3f5fb; --surface-3:#e6eaf5;
+      --line:#d5dbea; --strong-line:#a5afc9;
+      --accent:#2440c8; --accent-soft:#2440c817; --on-accent:#ffffff; --accent-2:#c2410c; --accent-3:#a67c00;
       --good:#15803d; --bad:#b3261e;
       --gold:#c99700; --silver:#98a2ac; --bronze:#b06a2c;
-      --shadow:0 20px 60px rgba(58,47,28,.12); --shadow-sm:0 2px 10px rgba(58,47,28,.08);
-      --radius:12px; --radius-sm:9px;
+      --shadow:0 20px 60px rgba(16,22,46,.12); --shadow-sm:0 2px 10px rgba(16,22,46,.08);
+      --radius:8px; --radius-sm:6px;
       --disp:"Saira Condensed",system-ui,sans-serif;
       --ui:"Archivo",ui-sans-serif,system-ui,sans-serif;
     }
     :root[data-theme="dark"] {
       color-scheme: dark;
-      --bg:#0f1211; --bg-2:#141817; --text:#f0ede4; --muted:#a7a293;
-      --surface:#1b201e; --surface-2:#222824; --surface-3:#29302b;
-      --line:#39403a; --strong-line:#565f57;
-      --accent:#37c9b8; --accent-soft:#37c9b826; --accent-2:#fb7b45; --accent-3:#f0c65a;
+      --bg:#0c1022; --bg-2:#10152b; --text:#eef1fb; --muted:#a3adcb;
+      --surface:#161d38; --surface-2:#1e2747; --surface-3:#283257;
+      --line:#2f3a62; --strong-line:#55618f;
+      --accent:#9db0ff; --accent-soft:#9db0ff24; --on-accent:#0b1130; --accent-2:#fb7b45; --accent-3:#f0c65a;
       --good:#4ade80; --bad:#f6817a;
       --gold:#f0c24e; --silver:#c6ccd4; --bronze:#d08a4a;
       --shadow:0 20px 60px rgba(0,0,0,.32); --shadow-sm:0 2px 10px rgba(0,0,0,.28);
@@ -159,12 +159,12 @@
     .podium-name { min-height:56px; display:grid; align-content:end; justify-items:center; text-align:center; font-family:var(--disp); font-weight:800; line-height:1.1; font-size:17px; overflow-wrap:anywhere; }
     .podium-sub { margin-top:3px; font-family:var(--ui); font-size:11.5px; font-weight:700; color:var(--muted); }
     .podium-you { margin-top:3px; font-family:var(--ui); font-size:11px; font-weight:800; color:var(--accent); }
-    .podium-block { position:relative; margin-top:26px; border-radius:10px 10px 0 0; display:grid; align-content:end; justify-items:center; gap:2px; padding:10px 8px 13px; min-height:92px; transform-origin:bottom; animation:podium-rise .55s cubic-bezier(.2,.9,.25,1) backwards; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -18px 28px rgba(0,0,0,.14), 0 12px 26px rgba(58,47,28,.16); }
+    .podium-block { position:relative; margin-top:26px; border-radius:10px 10px 0 0; display:grid; align-content:end; justify-items:center; gap:2px; padding:10px 8px 13px; min-height:92px; transform-origin:bottom; animation:podium-rise .55s cubic-bezier(.2,.9,.25,1) backwards; box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 -18px 28px rgba(0,0,0,.14), 0 12px 26px rgba(16,22,46,.16); }
     @keyframes podium-rise { from { transform:scaleY(.25); opacity:0; } to { transform:none; opacity:1; } }
     .podium-medal { position:absolute; top:-19px; left:50%; transform:translateX(-50%); width:38px; height:38px; border-radius:999px; display:grid; place-items:center; font-family:var(--disp); font-weight:900; font-size:17px; border:2px solid; box-shadow:0 5px 12px rgba(0,0,0,.25), inset 0 2px 0 rgba(255,255,255,.55), inset 0 -3px 6px rgba(0,0,0,.2); }
     .podium-score { font-family:var(--disp); font-weight:900; font-variant-numeric:tabular-nums; font-size:22px; line-height:1; }
     .podium-place:nth-child(1){order:2;} .podium-place:nth-child(2){order:1;} .podium-place:nth-child(3){order:3;}
-    .podium-place:nth-child(1) .podium-block{ min-height:150px; animation-delay:.28s; color:#2e2100; background:linear-gradient(180deg, color-mix(in srgb,var(--gold) 58%,#fff), var(--gold) 42%, color-mix(in srgb,var(--gold) 72%,#000)); box-shadow:inset 0 2px 0 rgba(255,255,255,.5), inset 0 -18px 28px rgba(0,0,0,.14), 0 12px 26px rgba(58,47,28,.16), 0 0 46px color-mix(in srgb,var(--gold) 32%,transparent); }
+    .podium-place:nth-child(1) .podium-block{ min-height:150px; animation-delay:.28s; color:#2e2100; background:linear-gradient(180deg, color-mix(in srgb,var(--gold) 58%,#fff), var(--gold) 42%, color-mix(in srgb,var(--gold) 72%,#000)); box-shadow:inset 0 2px 0 rgba(255,255,255,.5), inset 0 -18px 28px rgba(0,0,0,.14), 0 12px 26px rgba(16,22,46,.16), 0 0 46px color-mix(in srgb,var(--gold) 32%,transparent); }
     .podium-place:nth-child(2) .podium-block{ min-height:116px; animation-delay:.14s; color:#1f2933; background:linear-gradient(180deg, color-mix(in srgb,var(--silver) 58%,#fff), var(--silver) 42%, color-mix(in srgb,var(--silver) 72%,#000)); }
     .podium-place:nth-child(3) .podium-block{ min-height:96px; color:#2c1607; background:linear-gradient(180deg, color-mix(in srgb,var(--bronze) 58%,#fff), var(--bronze) 42%, color-mix(in srgb,var(--bronze) 72%,#000)); }
     .podium-place:nth-child(1) .podium-medal{ color:#2e2100; border-color:color-mix(in srgb,var(--gold) 62%,#000); background:radial-gradient(circle at 35% 30%, color-mix(in srgb,var(--gold) 45%,#fff), var(--gold) 62%, color-mix(in srgb,var(--gold) 72%,#000)); }
@@ -398,7 +398,7 @@
 
     /* achievement toasts */
     .ach-wrap { position:fixed; z-index:120; top:calc(14px + env(safe-area-inset-top)); right:14px; display:flex; flex-direction:column; gap:10px; width:min(340px,calc(100vw - 28px)); pointer-events:none; }
-    .ach-card { pointer-events:auto; display:flex; align-items:center; gap:13px; padding:13px 15px; border-radius:14px; background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 22%,var(--surface)),var(--surface) 62%); border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line)); box-shadow:0 16px 40px rgba(58,47,28,.24); transform:translateX(120%); opacity:0; transition:transform .4s cubic-bezier(.2,.9,.3,1.2), opacity .3s ease; }
+    .ach-card { pointer-events:auto; display:flex; align-items:center; gap:13px; padding:13px 15px; border-radius:14px; background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 22%,var(--surface)),var(--surface) 62%); border:1px solid color-mix(in srgb,var(--gold) 55%,var(--line)); box-shadow:0 16px 40px rgba(16,22,46,.24); transform:translateX(120%); opacity:0; transition:transform .4s cubic-bezier(.2,.9,.3,1.2), opacity .3s ease; }
     .ach-card.show { transform:none; opacity:1; }
     .ach-card.hide { transform:translateX(120%); opacity:0; }
     .ach-medal { flex:0 0 44px; width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:#3a2f0a; background:radial-gradient(circle at 34% 30%,#ffe9a8,var(--gold) 62%,#b8860b); box-shadow:inset 0 0 0 2px rgba(255,255,255,.45), 0 2px 8px rgba(160,120,0,.35); animation:ach-pop .5s ease-out both; }
@@ -661,6 +661,7 @@
     @media (max-width:560px) { .quiz-home .btn { width:100%; } .quiz-video { margin-top:8px; } .quiz-score { font-size:56px; } }
   </style>
   <link rel="stylesheet" href="extras/extras.css">
+  <link rel="stylesheet" href="extras/visual.css">
   <!-- Gerado: ao usar uma classe Tailwind nova, rode o comando descrito em PLANO-DE-ACAO.md. Deve ficar por último. -->
   <link rel="stylesheet" href="vendor/tailwind.css">
 </head>
@@ -679,11 +680,11 @@
       </button>
       <div class="topbar-ctl">
         <div id="phaseLabel" class="status-pill">Configuração</div>
-        <select id="languageSelect" class="language-select" title="Idioma" aria-label="Idioma">
+        <span class="lang"><span id="langCode" aria-hidden="true">PT</span><select id="languageSelect" class="language-select" title="Idioma" aria-label="Idioma">
           <option value="pt-BR">Português (BR)</option>
           <option value="en">English</option>
           <option value="es">Español</option>
-        </select>
+        </select></span>
         <button id="codexButton" class="btn btn-secondary btn-icon" data-act="openCodex" title="Código de Pontuação" aria-label="Código de Pontuação"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h6M9 12h4"/></svg></button>
         <button id="soundButton" class="btn btn-secondary btn-icon" data-act="toggleSound"></button>
         <button id="themeButton" class="btn btn-secondary btn-icon" title="Alternar tema" aria-label="Alternar tema"></button>
@@ -2365,6 +2366,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     plus: '<path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
     check: '<path d="m20 6-11 11-5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     x: '<path d="M18 6 6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    back: '<path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     arrow: '<path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     rotate: '<path d="M21 12a9 9 0 1 1-3-6.7M21 3v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
     trophy: '<path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -2861,6 +2863,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     document.title = `GymGames · ${pack.appSubtitle}`;
     const subtitle = document.getElementById("brandSubtitle");
     const footer = document.getElementById("footerText");
+    document.getElementById("langCode").textContent = state.lang.slice(0, 2).toUpperCase();
     const language = document.getElementById("languageSelect");
     const theme = document.getElementById("themeButton");
     if (subtitle) subtitle.textContent = pack.appSubtitle;
@@ -3418,26 +3421,23 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   }
 
   /* ---------- SETUP ---------- */
-  function arenaArt() {
-    const years = [...new Set(ATHLETES.filter((a) => a.gender === state.gender).map((a) => a.year))].sort((a, b) => a - b);
-    const first = years[0];
-    const last = years[years.length - 1];
-    return `<svg class="arena-art" viewBox="0 0 720 290" role="img" aria-label="Linha do tempo olímpica">
-      <rect x="0" y="0" width="720" height="290" fill="var(--surface-2)"></rect>
-      <rect x="30" y="34" width="660" height="222" rx="10" fill="none" stroke="var(--strong-line)" stroke-width="2"></rect>
-      <text x="58" y="92" fill="var(--accent)" font-family="var(--disp)" font-size="56" font-weight="900">${first}</text>
-      <text x="58" y="142" fill="var(--text)" font-family="var(--disp)" font-size="34" font-weight="800">${state.gender}</text>
-      <text x="58" y="174" fill="var(--muted)" font-family="var(--ui)" font-size="15" font-weight="800">${genderName()}</text>
-      <path d="M76 216H644" fill="none" stroke="var(--strong-line)" stroke-width="3" stroke-linecap="round"></path>
-      <circle cx="76" cy="216" r="9" fill="var(--accent)"></circle>
-      <circle cx="218" cy="216" r="7" fill="var(--accent-2)"></circle>
-      <circle cx="360" cy="216" r="7" fill="var(--accent-3)"></circle>
-      <circle cx="502" cy="216" r="7" fill="var(--accent-2)"></circle>
-      <circle cx="644" cy="216" r="9" fill="var(--accent)"></circle>
-      <text x="585" y="92" fill="var(--accent)" font-family="var(--disp)" font-size="56" font-weight="900" text-anchor="end">${last}</text>
-      <text x="585" y="132" fill="var(--muted)" font-family="var(--ui)" font-size="15" font-weight="800" text-anchor="end">${ATHLETES.filter((a) => a.gender === state.gender).length} ${t("athletesInDraft")}</text>
-      <text x="585" y="158" fill="var(--muted)" font-family="var(--ui)" font-size="15" font-weight="800" text-anchor="end">${years.length} ${t("seasons")}</text>
-    </svg>`;
+  /* Um mortal estendido em sequência, como nas fotos de cronofotografia.
+     Cada pose: quadril (x, y), inclinação do tronco e ângulos de braço, coxa e canela em relação ao tronco. */
+  function acroArt() {
+    const poses = [
+      [66, 0, 6, 150, 168, 38, -66], [142, 196, 14, 172, 178, -8, -4], [226, 126, -58, 150, 128, -8, -4],
+      [326, 84, -140, 34, 24, -10, -6], [432, 98, -216, 26, 18, -6, -2], [530, 156, -296, 70, 84, 14, -4], [628, 0, -376, 118, 128, 84, -78]
+    ];
+    const at = (x, y, deg, len) => { const a = deg * Math.PI / 180; return [x + Math.sin(a) * len, y - Math.cos(a) * len]; };
+    const seg = (a, b, w) => `<path d="M${a.map((n) => n.toFixed(1))}L${b.map((n) => n.toFixed(1))}" stroke-width="${w}"/>`;
+    const figs = poses.map(([x, y, tr, arm, fore, hip, knee], i) => {
+      if (!y) { const leg = (k) => at(0, 0, tr + 180 + k, 31)[1]; y = 300 - leg(hip) - leg(hip + knee); } // pés no chão
+      const H = [x, y], S = at(x, y, tr, 40), N = at(...S, tr, 17), E = at(...S, tr + 180 + arm, 21), W = at(...E, tr + 180 + fore, 20);
+      const K = at(...H, tr + 180 + hip, 31), F = at(...K, tr + 180 + hip + knee, 31), T = at(...F, tr + 180 + hip + knee + (i === 0 || i === 6 ? 80 : 6), 9);
+      const bun = state.gender === "WAG" ? at(...N, tr - 65, 9) : null;
+      return `<g class="fig" style="--i:${i}" opacity="${[.38, .5, .6, .72, .82, .9, 1][i]}">${seg(H, S, 14)}${seg(S, E, 7)}${seg(E, W, 6)}${seg(H, K, 11)}${seg(K, F, 8)}${seg(F, T, 5)}<circle cx="${N[0].toFixed(1)}" cy="${N[1].toFixed(1)}" r="8.5" stroke="none"/>${bun ? `<circle cx="${bun[0].toFixed(1)}" cy="${bun[1].toFixed(1)}" r="4" stroke="none"/>` : ""}</g>`;
+    }).join("");
+    return `<svg class="mat-art" viewBox="20 14 660 302" aria-hidden="true" fill="#fff" stroke="#fff" stroke-linecap="round"><path d="M28 308H672" stroke-width="3"/>${figs}</svg>`;
   }
   function scaleGroup(picto, k) { return `<g transform="scale(${k})">${picto}</g>`; }
 
@@ -3445,17 +3445,39 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     state.view = "setup"; setPhase("setup", `${icon("trophy")} ${t("phaseSetup")}`);
     state.results = {}; state.teams = []; state.live = null; state._recordedSummary = false; state._recordedBattle = false;
     const battle = isBattleMode();
-    const displayApps = battle ? [...new Map([...APPARATUS.WAG, ...APPARATUS.MAG].map((a) => [a.id, a])).values()] : apps();
+    const facts = [competitionName(state.competition), battle ? t("battleMixed") : genderName(),
+      `${battle ? BATTLE_CONFIG.teamCount : competitionTeamCountries().length + 1} ${(battle ? t("battleTeams") : t("teamsInQuals")).toLowerCase()}`];
     app.innerHTML = `
-      <section class="screen">
-        <div class="grid gap-4 lg:grid-cols-[1fr_0.95fr]">
-          <div class="panel p-4 md:p-6">
-            ${progress("setup")}
-            <div class="mt-6">
-              <p class="kicker">${t("setupKicker")}</p>
-              <h1 class="mt-2 display text-3xl md:text-5xl">${t("setupTitle")}</h1>
+      <section class="screen home">
+        <div class="mat">
+          <div class="mat-copy"><h1 class="display">${t("setupTitle")}</h1></div>
+          ${acroArt()}
+          <div class="mat-copy mat-end">
+            <p class="mat-facts">${facts.map(escapeHTML).join(" · ")}</p>
+            <div class="mat-cta">
+              <button class="btn btn-primary" data-act="startDraft">${battle ? t("battleDraftTitle") : t("openDraft")} ${icon("arrow")}</button>
+              <button class="btn btn-secondary" data-act="quickStart">${icon("play")} ${battle ? t("battleAuto") : t("autoDraft")}</button>
             </div>
-            <div class="mt-6 grid gap-4 ${battle ? "" : "md:grid-cols-[1.15fr_.85fr]" }">
+          </div>
+        </div>
+        <div class="home-cols">
+          <div class="home-play">
+            <h2 class="section-title home-h2">${({ en: "Quick games", es: "Juegos rápidos" })[state.lang] || "Jogos rápidos"}</h2>
+            <div class="quiz-home panel p-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="min-w-0"><h2 class="display">${qw("home")}</h2><p class="sub mt-1">${qw("homeSub")}</p></div>
+                <button class="btn btn-primary" data-act="openCodex" data-val="quiz">${icon("play")} ${qw("play")}</button>
+              </div>
+            </div>
+            ${fx("homeCards")}
+            <div class="home-rows">
+              <button class="home-row" data-act="openCodex">${icon("list")}<span><b>${t("codexTitle")}</b><span class="sub">${t("codexCard")}</span></span>${icon("arrow")}</button>
+              <button class="home-row" data-act="openCareer">${icon("trophy")}<span><b>${t("careerTitle")}</b><span class="sub">${t("careerKicker")}</span></span>${icon("arrow")}</button>
+            </div>
+          </div>
+          <div class="panel home-form p-4 md:p-6">
+            <h2 class="section-title home-h2">${t("setupKicker")}</h2>
+            <div class="grid gap-4 ${battle ? "" : "md:grid-cols-[1.15fr_.85fr]" }">
               <label class="field"><span class="field-label">${t("teamName")}</span><input id="teamNameInput" class="input" maxlength="34" value="${escapeHTML(state.teamName)}" /></label>
               ${battle ? "" : `<div class="field">
                 <span class="field-label">${t("federation")}</span>
@@ -3487,39 +3509,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
               <span class="mode-copy"><span class="mode-title">${t("traditionalMode")}</span><span class="mode-desc">${state.hardMode ? t("hardModeDesc") : t("traditionalModeDesc")}</span></span>
               <span class="grid justify-items-end gap-1"><span class="field-label">${t("hardMode")}</span><label class="switch" title="${t("hardMode")}"><input id="hardModeInput" type="checkbox" ${state.hardMode ? "checked" : ""}><span class="switch-slider"></span></label></span>
             </div>`}
-            <div class="mt-5 grid gap-3 md:grid-cols-3">
-              <div class="metric"><div class="metric-num">${battle ? BATTLE_CONFIG.rosterSize : 5}</div><div class="metric-cap">${t("athletesInDraft")}</div></div>
-              <div class="metric"><div class="metric-num">${battle ? BATTLE_CONFIG.teamCount : competitionTeamCountries().length + 1}</div><div class="metric-cap">${battle ? t("battleTeams") : t("teamsInQuals")}</div></div>
-              <div class="metric"><div class="metric-num">${battle ? 100 : displayApps.length}</div><div class="metric-cap">${battle ? t("battlePoints") : t("apparatus")}</div></div>
-            </div>
-            <div class="mt-6 flex flex-col gap-3 md:flex-row md:items-center">
-              <button class="btn btn-primary" data-act="startDraft">${icon("arrow")} ${battle ? t("battleDraftTitle") : t("openDraft")}</button>
-              <button class="btn btn-secondary" data-act="quickStart">${icon("play")} ${battle ? t("battleAuto") : t("autoDraft")}</button>
-              <button class="btn btn-secondary" data-act="openCareer">${icon("trophy")} ${t("careerTitle")}</button>
-            </div>
-          </div>
-          <div class="grid gap-4 content-start">
-            <div class="quiz-home panel p-4">
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <div><p class="kicker">FIG 2025–2028</p>
-                  <h2 class="display text-2xl mt-1">${qw("home")}</h2>
-                  <p class="sub mt-1">${qw("homeSub")}</p>
-                </div>
-                <button class="btn btn-primary" data-act="openCodex" data-val="quiz">${icon("play")} ${qw("play")}</button>
-              </div>
-              <div class="flex flex-wrap gap-2 mt-3"><span class="chip">${t("quizType_name")}</span><span class="chip">${t("quizType_rule")}</span><span class="chip">${quizTypeLabel("video")}</span></div>
-            </div>
-            ${fx("homeCards")}
-            ${arenaArt()}
-            <button class="codex-card" data-act="openCodex">
-              <span class="codex-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h6M9 12h4"/></svg></span>
-              <span><span class="codex-card-title block">${t("codexTitle")}</span><span class="codex-card-sub block">${t("codexCard")}</span></span>
-            </button>
-            <div class="soft-panel p-4">
-              <div class="flex flex-wrap gap-2">
-                ${displayApps.map((a) => `<span class="chip">${appName(a)}</span>`).join("")}
-              </div>
-            </div>
+            <button class="btn btn-primary mt-5 w-full" data-act="startDraft">${battle ? t("battleDraftTitle") : t("openDraft")} ${icon("arrow")}</button>
           </div>
         </div>
       </section>`;
@@ -3707,7 +3697,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
             </aside>
             <section class="panel p-4">
               ${complete ? `<div class="soft-panel confirm-card p-5"><span class="confirm-ico">${icon("check")}</span><div><p class="kicker">${t("team")}</p><h2 class="mt-1 display text-2xl">${t("confirmTeam")}</h2></div></div>` : `
-                <div class="grid gap-3 md:grid-cols-[1fr_1fr_auto_auto] md:items-end">
+                <div class="draw-row grid gap-3 md:grid-cols-[1fr_1fr_auto_auto] md:items-end">
                   <div class="metric"><div class="metric-cap">${t("drawLabel")}</div><div class="metric-num mt-1">${state.draftDraw.country}</div></div>
                   <div class="metric"><div class="metric-cap">${t("drawYear")}</div><div class="metric-num mt-1">${state.draftDraw.year}</div></div>
                   <button class="btn btn-secondary" data-act="rerollYear" ${canRerollYear() ? "" : "disabled"}>${icon("rotate")} ${t("rerollYear")} (${state.draftRerolls.year ? t("rerollUsed") : "1"})</button>
@@ -4332,7 +4322,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const best = bestApp(a);
     const isSelected = selectedIdSet().has(a.id);
     return `<article class="card draft-card p-4">
-      <div class="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
+      <div class="flex items-start justify-between gap-3">
         <div><h3 class="display text-xl">${escapeHTML(a.name)}</h3>
           <div class="mt-1 flex flex-wrap gap-2">
             <span class="chip">${a.country}</span><span class="chip">${a.year}</span>
@@ -4341,7 +4331,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
           </div></div>
         <div class="score-lg">${totalPotential(a).toFixed(1)}</div>
       </div>
-      <div class="mt-4 grid gap-2 sm:grid-cols-2 ${state.gender === "MAG" ? "lg:grid-cols-3" : ""}">${statGrid(a)}</div>
+      <div class="opt-apps mt-4 grid gap-2 sm:grid-cols-2 ${state.gender === "MAG" ? "lg:grid-cols-3" : ""}">${statGrid(a)}</div>
       <button class="btn ${isSelected ? "btn-secondary" : "btn-primary"} mt-4 w-full" data-act="addAthlete" data-id="${a.id}" ${isSelected ? "disabled" : ""}>${isSelected ? icon("check") : icon("plus")} ${isSelected ? t("selected") : t("recruit")}</button>
     </article>`;
   }
@@ -4435,7 +4425,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
           <div class="mt-6 flex flex-col gap-3 md:flex-row">
             <button class="btn btn-primary" data-act="liveQuals">${icon("live")} ${t("watchQualsLive")}</button>
             <button class="btn btn-secondary" data-act="runQuals">${icon("play")} ${t("simulateQuals")}</button>
-            <button class="btn btn-secondary" data-act="backToDraft">${icon("arrow")} ${t("backToDraft")}</button>
+            <button class="btn btn-secondary" data-act="backToDraft">${icon("back")} ${t("backToDraft")}</button>
           </div>
         </div>
       </section>`;
@@ -5676,7 +5666,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
       const name = o.td.athlete ? o.td.athlete.name : displayTeamName(o.td.team);
       const meta = o.td.athlete ? countryName(o.td.athlete.country) : countryName(o.td.team.federation);
       const flag = L.hideFlags ? "" : (o.td.athlete ? flagHtml(o.td.athlete.country) : teamFlagHtml(o.td.team));
-      return `<div class="stand-row ${o.td.team.isPlayer ? "stand-you" : ""} ${medalCls}">
+      return `<div data-key="${escapeHTML(name + "|" + meta)}" class="stand-row ${o.td.team.isPlayer ? "stand-you" : ""} ${medalCls}">
         <span class="stand-rank">${o.rank}</span>
         <span class="stand-name">${escapeHTML(name)}</span>
         <span class="stand-fed">${flag}${escapeHTML(meta)}</span>
@@ -5693,13 +5683,13 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const s = r.score;
     const dl = deductionsList(s);
     const noteClass = s.note === "queda" ? "note-fall" : s.note === "erro" ? "note-error" : s.note === "cravada" ? "note-stick" : "note-clean";
-    return `<div class="spot">
+    const fresh = L._shown !== r; L._shown = r; // anima a nota só quando a série muda
+    return `<div class="spot"><div class="board ${fresh ? "reveal" : ""}">
       <div class="spot-head">
         <span class="spot-app">${appIconSvg(r.apparatus.id, 30)}<span>${appName(r.apparatus)}</span></span>
         <span class="note-pill ${noteClass}">${routineNote(s.note)}</span>
       </div>
       <div class="spot-athlete">
-        <div class="spot-avatar">${appIconSvg(r.apparatus.id, 34)}</div>
         <div class="min-w-0">
           <div class="sub">${t("nowPerforming")}</div>
           <h3 class="display spot-name">${escapeHTML(r.athlete.name)}</h3>
@@ -5710,6 +5700,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
         <div class="sbox"><span class="sbox-lab">${t("difficulty")} (D)</span><span class="sbox-val">${s.d.toFixed(1)}</span>${s.bonus ? `<span class="sbox-bonus">+0.1 ${t("stickBonus")}</span>` : ""}</div>
         <div class="sbox"><span class="sbox-lab">${t("execution")} (E)</span><span class="sbox-val">${s.e.toFixed(3)}</span></div>
         <div class="sbox sbox-total"><span class="sbox-lab">${t("total")}</span><span class="sbox-val">${formatScore(s.total)}</span></div>
+      </div>
       </div>
       <div class="spot-ded">
         <div class="ded-head"><span>${t("deductions")}</span><span class="ded-start">${t("startVal")} 10.000 − ${s.execDed.toFixed(1)}${s.neutralDed ? " − " + s.neutralDed.toFixed(1) + " ND" : ""}</span></div>
@@ -5773,8 +5764,8 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
             </div>
             <div class="grid gap-4 split-r" style="--side:340px">
               <div class="grid gap-4">
-                <div id="commentaryTickerMount"></div>
                 <div class="panel spot-panel p-4 md:p-5" id="spotMount"></div>
+                <div id="commentaryTickerMount"></div>
                 <div class="panel p-4">
                   <h2 class="section-title mb-3">${icon("live")} ${t("commentaryTitle")}</h2>
                   <div class="commentary-list" id="commentaryMount"></div>
@@ -5802,7 +5793,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
         <span class="live-badge ${L.done ? "off" : ""}">${icon("live")} ${L.done ? t("liveDone") : t("phaseLive")}</span>
         <div>
           <p class="kicker">${t(L.titleKey || "liveTitle")}</p>
-          <h1 class="display text-2xl md:text-3xl flex items-center gap-2">${t("rotation")} ${L.rotIndex + 1}/${L.rotations.length} <span class="rot-app">${appIconSvg(rot.apparatus.id, 22)} ${rotLabel}</span></h1>
+          <h1 class="display live-h text-2xl md:text-3xl">${t("rotation")} ${L.rotIndex + 1}/${L.rotations.length} <span class="rot-app">${appIconSvg(rot.apparatus.id, 22)} ${rotLabel}</span></h1>
         </div>
       </div>
       <div class="live-controls">
@@ -5831,7 +5822,14 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     spot.innerHTML = spotlightCard();
     if (commentary) commentary.innerHTML = liveCommentaryPanel();
     log.innerHTML = rotationLog();
+    const before = new Map([...stand.children].map((el) => [el.dataset.key, el.offsetTop]));
     stand.innerHTML = liveStandingsRows();
+    if (!matchMedia("(prefers-reduced-motion:reduce)").matches) [...stand.children].forEach((el) => {
+      const dy = (before.get(el.dataset.key) ?? el.offsetTop) - el.offsetTop;
+      if (!dy) return;
+      el.classList.toggle("moved-up", dy > 0);
+      el.animate([{ transform: `translateY(${dy}px)` }, { transform: "none" }], { duration: 420, easing: "cubic-bezier(.16,1,.3,1)" });
+    });
     standTitle.innerHTML = `${icon("trophy")} ${L.done ? t("finalStanding") : t("liveStandings")}`;
   }
 
@@ -6054,7 +6052,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
           <div class="tally-list">
             ${rows.map((r, i) => { const tot = (r.gold + r.silver + r.bronze) || 1; const flag = r.country === playerFed && state.customFlag ? customFlagHtml() : flagHtml(r.country); return `<div class="tally-row ${i === 0 ? "tally-top" : ""} ${r.country === playerFed ? "tally-you" : ""}"><span class="tally-rank">${i + 1}</span><span class="tally-country"><span class="tally-cty-name">${flag}<span>${escapeHTML(countryName(r.country))}</span></span><span class="tally-bar"><span class="tbar-g" style="width:${(r.gold / tot * 100).toFixed(1)}%"></span><span class="tbar-s" style="width:${(r.silver / tot * 100).toFixed(1)}%"></span><span class="tbar-b" style="width:${(r.bronze / tot * 100).toFixed(1)}%"></span></span></span><span class="tally-num">${r.gold}</span><span class="tally-num">${r.silver}</span><span class="tally-num">${r.bronze}</span><span class="tally-num tally-total">${r.total}</span></div>`; }).join("")}
           </div>
-          <div class="mt-5 grid gap-2">${cardAspectControls()}<button class="btn btn-primary" data-act="newSeason">${icon("rotate")} ${t("newSeason")}</button><div class="grid gap-2 sm:grid-cols-3"><button class="btn btn-secondary" data-act="exportSummaryCard">${icon("flag")} ${t("exportCard")}</button><button class="btn btn-secondary" data-act="shareSummaryCard">${icon("share")} ${t("shareInstagram")}</button><button class="btn btn-secondary" data-act="openCareer">${icon("trophy")} ${t("careerTitle")}</button></div><button class="btn btn-secondary" data-act="backToApps">${icon("arrow")} ${t("backToApps")}</button></div>
+          <div class="mt-5 grid gap-2">${cardAspectControls()}<button class="btn btn-primary" data-act="newSeason">${icon("rotate")} ${t("newSeason")}</button><div class="grid gap-2"><button class="btn btn-secondary" data-act="exportSummaryCard">${icon("flag")} ${t("exportCard")}</button><button class="btn btn-secondary" data-act="shareSummaryCard">${icon("share")} ${t("shareInstagram")}</button><button class="btn btn-secondary" data-act="openCareer">${icon("trophy")} ${t("careerTitle")}</button></div><button class="btn btn-secondary" data-act="backToApps">${icon("back")} ${t("backToApps")}</button></div>
         </div>
         <div class="grid content-start gap-4 md:grid-cols-2">
           ${sessions.map((s) => `<section class="panel sess-card">
@@ -6582,11 +6580,11 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
           <div class="mt-5 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div><p class="kicker">${t("careerKicker")}</p><h1 class="mt-1 display text-2xl md:text-4xl">${t("careerTitle")}</h1></div>
             <div class="flex gap-2">
-              <button class="btn btn-secondary" data-act="backToSetup">${icon("arrow")} ${t("backToSetup")}</button>
+              <button class="btn btn-secondary" data-act="backToSetup">${icon("back")} ${t("backToSetup")}</button>
               <button class="btn btn-danger" data-act="resetCareer">${icon("x")} ${t("resetCareer")}</button>
             </div>
           </div>
-          <div class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="career-stats mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <div class="metric"><div class="metric-num">${c.totals.competitions}</div><div class="metric-cap">${t("careerComps")}</div></div>
             <div class="metric"><div class="metric-num">${c.totals.gold}</div><div class="metric-cap">${t("goldShort")}</div></div>
             <div class="metric"><div class="metric-num">${unlocked.length}/${ACHIEVEMENTS.length}</div><div class="metric-cap">${t("achievements")}</div></div>
@@ -6847,7 +6845,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
               <p class="kicker">FIG 2025–2028</p>
               <h1 class="mt-1 display text-3xl md:text-4xl">${t("codexTitle")}</h1>
             </div>
-            <button class="btn btn-secondary" data-act="closeCodex">${icon("arrow")} ${t("codexBack")}</button>
+            <button class="btn btn-secondary" data-act="closeCodex">${icon("back")} ${t("codexBack")}</button>
           </div>
           <div class="codex-tabs" role="tablist">
             ${tabs.map(([k, label]) => `<button role="tab" aria-selected="${codex.tab === k}" class="${codex.tab === k ? "active" : ""}" data-act="codexTab" data-val="${k}">${label}</button>`).join("")}
