@@ -3423,7 +3423,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   /* ---------- SETUP ---------- */
   /* Um mortal estendido em sequência, como nas fotos de cronofotografia.
      Cada pose: quadril (x, y), inclinação do tronco e ângulos de braço, coxa e canela em relação ao tronco. */
-  function acroArt() {
+  function acroArt(attrs = 'class="mat-art"') {
     const poses = [
       [66, 0, 6, 150, 168, 38, -66], [142, 196, 14, 172, 178, -8, -4], [226, 126, -58, 150, 128, -8, -4],
       [326, 84, -140, 34, 24, -10, -6], [432, 98, -216, 26, 18, -6, -2], [530, 156, -296, 70, 84, 14, -4], [628, 0, -376, 118, 128, 84, -78]
@@ -3437,7 +3437,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
       const bun = state.gender === "WAG" ? at(...N, tr - 65, 9) : null;
       return `<g class="fig" style="--i:${i}" opacity="${[.38, .5, .6, .72, .82, .9, 1][i]}">${seg(H, S, 14)}${seg(S, E, 7)}${seg(E, W, 6)}${seg(H, K, 11)}${seg(K, F, 8)}${seg(F, T, 5)}<circle cx="${N[0].toFixed(1)}" cy="${N[1].toFixed(1)}" r="8.5" stroke="none"/>${bun ? `<circle cx="${bun[0].toFixed(1)}" cy="${bun[1].toFixed(1)}" r="4" stroke="none"/>` : ""}</g>`;
     }).join("");
-    return `<svg class="mat-art" viewBox="20 14 660 302" aria-hidden="true" fill="#fff" stroke="#fff" stroke-linecap="round"><path d="M28 308H672" stroke-width="3"/>${figs}</svg>`;
+    return `<svg ${attrs} viewBox="20 14 660 302" aria-hidden="true" fill="#fff" stroke="#fff" stroke-linecap="round"><path d="M28 308H672" stroke-width="3"/>${figs}</svg>`;
   }
   function scaleGroup(picto, k) { return `<g transform="scale(${k})">${picto}</g>`; }
 
@@ -6370,96 +6370,70 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     state.cardAspect = FIXED_CARD_ASPECT;
   }
   function cardAspectControls() {
+    cardFonts(); // adianta o download enquanto a pessoa olha o resultado
     return "";
   }
+  /* Letras do card: uma imagem SVG não enxerga as fontes da página, então elas vão embutidas.
+     Sem internet, o card sai com a fonte do aparelho. */
+  let cardFontsLoading = null;
+  function cardFonts() {
+    return cardFontsLoading || (cardFontsLoading = (async () => {
+      const css = await (await fetch(document.querySelector('link[href*="fonts.googleapis.com/css2"]').href)).text();
+      const faces = (css.match(/@font-face\s*{[^}]*}/g) || []).filter((x) => /U\+0000-00FF|U\+0100/.test(x) && (/Archivo/.test(x) || /font-weight:\s*800/.test(x)));
+      const cache = {};
+      const data = (url) => cache[url] || (cache[url] = fetch(url).then((res) => res.blob()).then((blob) => new Promise((ok, fail) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = fail; fr.readAsDataURL(blob); })));
+      return (await Promise.all(faces.map(async (x) => { const url = x.match(/url\(([^)]+)\)/)[1]; return x.replace(url, await data(url)); }))).join("");
+    })().catch(() => { cardFontsLoading = null; return ""; }));
+  }
   function svgCardMarkup(opts) {
-    // Card autocontido, sem fontes externas, pronto para rasterizar em PNG.
+    // Story 9:16. Nada importante nos 200 px do topo e da base, onde o Instagram põe os próprios botões.
     const { w: W, h: H } = cardSize(opts.aspect || cardAspect());
-    const M = 44, CX = 96, RX = W - 96, INX = 76, INW = W - 152;
-    const bg = "#0b0e13", panel = "#141a24", panel2 = "#1b2330", bg2 = "#10151d";
-    const gold = "#f5c451", accent = "#5b8def", accent2 = "#37c9b8", text = "#f4f6fb", muted = "#93a0b2", line = "#28313f";
-    const medalColors = ["#f5c451", "#cdd6e2", "#e0a066"];
-    const medalDark = ["#8a6410", "#68717e", "#7d4f24"];
+    const L = 96, R = W - 96, BW = R - L;
+    const mat = "#2440c8", board = "#10162e", line = "#2b3661", mutedInk = "#a9b3d6", yellow = "#ffd447";
+    const medal = [["#f2c230", "#2a2000"], ["#c3cad6", "#1a2233"], ["#d08a4e", "#241002"]];
+    const WIDE = `font-family="Archivo,Arial,sans-serif" font-stretch="118%" font-weight="850"`, TXT = `font-family="Archivo,Arial,sans-serif" font-weight="650"`, NUM = `font-family="'Saira Condensed','Arial Narrow',Arial,sans-serif" font-weight="800"`;
+    const ctx = document.createElement("canvas").getContext("2d");
+    const fit = (txt, size, max, wide) => { ctx.font = `800 ${size}px Archivo, Arial, sans-serif`; return Math.floor(Math.min(size, size * max / (ctx.measureText(txt).width * (wide ? 1.24 : 1.04)))); };
+    const text = (x, y, txt, size, max, style, fill, extra = "") => `<text x="${x}" y="${y}" font-size="${fit(txt, size, max, style === WIDE)}" ${style} fill="${fill}" ${extra}>${escapeXml(txt)}</text>`;
+    const clip = (txt, min, max) => { let v = String(txt); while (v.length > 4 && fit(v, min, max) < min) v = v.replace(/\s*.…?$/, "") + "…"; return v; };
+    const hasMedals = !!(opts.medals && opts.medalLabel);
     const rows = (opts.rows || []).slice(0, 3);
 
-    const footerY = H - 92;
-    const hasMedals = opts.medals && (opts.medals.g + opts.medals.s + opts.medals.b) >= 0 && opts.medalLabel;
-    const haulTop = 420;
-    const haulBottom = hasMedals ? 636 : 372;
-    const podLabelY = haulBottom + 60;
-    const listTop = podLabelY + 34;
-    const listBottom = footerY - (opts.statLine ? 118 : 58);
-    const step = Math.max(138, Math.min(206, (listBottom - listTop) / Math.max(1, rows.length)));
-    const rowH = step - 16;
-
-    // haul de medalhas
-    const medalCards = hasMedals ? (() => {
-      const G = 22, cw = (INW - 2 * G) / 3, vals = [opts.medals.g, opts.medals.s, opts.medals.b];
-      const capKeys = ["goldShort", "silverShort", "bronzeShort"];
-      return vals.map((v, i) => {
-        const x = INX + i * (cw + G), cy = haulTop + 108;
-        return `
-          <rect x="${x}" y="${haulTop}" width="${cw}" height="176" rx="24" fill="${panel2}" stroke="${line}" stroke-width="2"/>
-          <circle cx="${x + cw / 2}" cy="${haulTop + 62}" r="30" fill="${medalColors[i]}"/>
-          <circle cx="${x + cw / 2}" cy="${haulTop + 62}" r="30" fill="none" stroke="${medalDark[i]}" stroke-width="3" opacity="0.5"/>
-          <text x="${x + cw / 2}" y="${haulTop + 74}" font-family="Georgia,serif" font-size="26" font-weight="700" fill="${medalDark[i]}" text-anchor="middle">${i + 1}</text>
-          <text x="${x + cw / 2}" y="${cy + 40}" font-family="Georgia,serif" font-size="58" font-weight="700" fill="${text}" text-anchor="middle">${v}</text>
-          <text x="${x + cw / 2}" y="${haulTop + 168}" font-family="Arial,sans-serif" font-size="19" letter-spacing="1.5" fill="${muted}" text-anchor="middle">${escapeXml(String(t(capKeys[i]))).toUpperCase()}</text>`;
-      }).join("");
-    })() : "";
-
-    const podium = rows.map((r, i) => {
-      const y = listTop + i * step, cyc = y + rowH / 2;
-      const isTop = i === 0;
-      return `
-        <rect x="${INX}" y="${y}" width="${INW}" height="${rowH}" rx="22" fill="${isTop ? "#20293a" : panel2}" stroke="${isTop ? "rgba(245,196,81,.5)" : line}" stroke-width="2"/>
-        <circle cx="${INX + 54}" cy="${cyc}" r="34" fill="${medalColors[i]}"/>
-        <circle cx="${INX + 54}" cy="${cyc}" r="34" fill="none" stroke="${medalDark[i]}" stroke-width="3" opacity="0.5"/>
-        <text x="${INX + 54}" y="${cyc + 13}" font-family="Georgia,serif" font-size="34" font-weight="700" fill="${medalDark[i]}" text-anchor="middle">${i + 1}</text>
-        <text x="${INX + 110}" y="${cyc - 6}" font-family="Georgia,serif" font-size="37" font-weight="700" fill="${text}">${escapeXml(r.name).slice(0, 24)}</text>
-        <text x="${INX + 110}" y="${cyc + 30}" font-family="Arial,sans-serif" font-size="23" fill="${muted}">${escapeXml(r.sub || "").slice(0, 38)}</text>
-        <text x="${RX - 24}" y="${cyc + 16}" font-family="Georgia,serif" font-size="46" font-weight="700" fill="${isTop ? gold : text}" text-anchor="end">${escapeXml(r.score)}</text>`;
+    const medals = hasMedals ? [opts.medals.g, opts.medals.s, opts.medals.b].map((v, i) => `<circle cx="${R - 396 + i * 165}" cy="1032" r="66" fill="${medal[i][0]}"/><text x="${R - 396 + i * 165}" y="1064" font-size="92" ${NUM} fill="${medal[i][1]}" text-anchor="middle">${v}</text>`).join("")
+      + text(L, 1048, opts.medalLabel, 46, 400, TXT, "#fff") : text(L, 1050, opts.subtitle || "", 84, BW, WIDE, yellow);
+    const top = 1150, rowH = 142, boardH = 96 + rows.length * rowH;
+    const list = rows.map((row, i) => {
+      const y = top + 96 + i * rowH, mid = y + rowH / 2;
+      const score = String(row.score);
+      return `${row.player ? `<rect x="${L}" y="${y}" width="${BW}" height="${rowH}" fill="${mat}"/>` : `<path d="M${L + 36} ${y}H${R - 36}" stroke="${line}" stroke-width="3"/>`}
+        <circle cx="${L + 76}" cy="${mid}" r="36" fill="${medal[i][0]}"/><text x="${L + 76}" y="${mid + 17}" font-size="50" ${NUM} fill="${medal[i][1]}" text-anchor="middle">${i + 1}</text>
+        ${text(L + 138, mid - 2, clip(row.name, 27, 440), 38, 440, TXT, "#fff")}${text(L + 138, mid + 38, row.sub || "", 28, 440, TXT, row.player ? "#fff" : mutedInk)}
+        ${score ? `<text x="${R - 36}" y="${mid + 28}" font-size="80" ${NUM} fill="${i === 0 ? yellow : "#fff"}" text-anchor="end">${escapeXml(score)}</text>` : ""}`;
     }).join("");
-
-    const ringR = 190;
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-      <defs>
-        <linearGradient id="cbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg2}"/><stop offset="1" stop-color="${bg}"/></linearGradient>
-        <radialGradient id="cglow" cx="0.82" cy="0.06" r="0.7"><stop offset="0" stop-color="${accent}" stop-opacity="0.32"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient>
-        <linearGradient id="chead" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${accent}" stop-opacity="0.18"/><stop offset="1" stop-color="${accent2}" stop-opacity="0.05"/></linearGradient>
-      </defs>
-      <rect width="${W}" height="${H}" fill="url(#cbg)"/>
-      <rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" rx="40" fill="${panel}" stroke="#232c39" stroke-width="2"/>
-      <clipPath id="cclip"><rect x="${M}" y="${M}" width="${W - 2 * M}" height="${H - 2 * M}" rx="40"/></clipPath>
-      <g clip-path="url(#cclip)">
-        <rect x="${M}" y="${M}" width="${W - 2 * M}" height="330" fill="url(#chead)"/>
-        <rect width="${W}" height="${H}" fill="url(#cglow)"/>
-        <circle cx="${W - 120}" cy="${H - 40}" r="${ringR}" fill="none" stroke="${accent}" stroke-width="2" opacity="0.10"/>
-        <circle cx="${W - 120 - ringR * 1.05}" cy="${H - 40}" r="${ringR}" fill="none" stroke="${gold}" stroke-width="2" opacity="0.10"/>
-      </g>
-      <g transform="translate(${RX - 30} ${M + 74})">
-        <circle cx="0" cy="0" r="30" fill="none" stroke="${accent2}" stroke-width="3"/>
-        <circle cx="-34" cy="0" r="30" fill="none" stroke="${gold}" stroke-width="3"/>
-      </g>
-      <text x="${CX}" y="${M + 92}" font-family="Arial,sans-serif" font-size="24" letter-spacing="4" fill="${accent2}" font-weight="700">${escapeXml(opts.kicker).toUpperCase().slice(0, 30)}</text>
-      <text x="${CX}" y="${M + 180}" font-family="Georgia,serif" font-size="66" font-weight="700" fill="${text}">${escapeXml(opts.title).slice(0, 22)}</text>
-      <text x="${CX}" y="${M + 238}" font-family="Arial,sans-serif" font-size="28" fill="${muted}">${escapeXml(opts.subtitle || "").slice(0, 46)}</text>
-      <line x1="${CX}" y1="${M + 300}" x2="${RX}" y2="${M + 300}" stroke="${line}" stroke-width="2"/>
-      ${hasMedals ? `<text x="${CX}" y="${haulTop - 26}" font-family="Arial,sans-serif" font-size="26" letter-spacing="2" fill="${gold}" font-weight="700">${escapeXml(opts.medalLabel).toUpperCase()}</text>` : ""}
-      ${medalCards}
-      <text x="${CX}" y="${podLabelY}" font-family="Arial,sans-serif" font-size="26" letter-spacing="2" fill="${accent}" font-weight="700">${escapeXml(opts.sectionLabel).toUpperCase()}</text>
-      ${podium}
-      ${opts.statLine ? `<text x="${CX}" y="${footerY - 62}" font-family="Arial,sans-serif" font-size="27" fill="${text}" font-weight="700">${escapeXml(opts.statLine)}</text>` : ""}
-      <line x1="${CX}" y1="${footerY - 34}" x2="${RX}" y2="${footerY - 34}" stroke="${line}" stroke-width="2"/>
-      <text x="${CX}" y="${footerY + 8}" font-family="Georgia,serif" font-size="30" font-weight="700" fill="${text}">GymGames</text>
-      <text x="${RX}" y="${footerY + 8}" font-family="Arial,sans-serif" font-size="23" fill="${muted}" text-anchor="end">${escapeXml(opts.footer || "")}</text>
+      <style>/*fontes*/</style>
+      <rect width="${W}" height="${H}" fill="${mat}"/>
+      <rect x="40" y="40" width="${W - 80}" height="${H - 80}" fill="none" stroke="#fff" stroke-width="9"/>
+      ${text(L, 262, opts.kicker, 40, BW, TXT, "#fff")}
+      ${text(L, 362, opts.title, 86, BW, WIDE, "#fff")}
+      ${hasMedals ? text(L, 428, opts.subtitle || "", 40, BW, TXT, "#fff") : ""}
+      ${acroArt(`x="${L}" y="${hasMedals ? 480 : 450}" width="${BW}" height="${Math.round(BW * 302 / 660)}"`)}
+      ${medals}
+      <clipPath id="cb"><rect x="${L}" y="${top}" width="${BW}" height="${boardH}" rx="14"/></clipPath>
+      <g clip-path="url(#cb)"><rect x="${L}" y="${top}" width="${BW}" height="${boardH}" fill="${board}"/>${text(L + 36, top + 64, opts.sectionLabel, 42, BW - 72, NUM, yellow)}${list}</g>
+      ${opts.statLine ? text(L, top + boardH + 66, opts.statLine, 36, BW, TXT, "#fff") : ""}
+      <text x="${L}" y="${H - 96}" font-size="42" ${WIDE} fill="#fff">GymGames</text>
+      ${text(R, H - 96, opts.footer || "", 30, 560, TXT, "#fff", 'text-anchor="end"')}
     </svg>`;
   }
   function escapeXml(s) { return String(s == null ? "" : s).replace(/[<>&"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;", "'": "&apos;" }[c])); }
 
-  function pngBlobFromSvg(svg, aspect = cardAspect()) {
+  async function pngBlobFromSvg(svg, aspect = cardAspect()) {
+    // Espera curta: o menu de compartilhar só abre logo após o toque.
+    const fonts = await Promise.race([cardFonts(), new Promise((ok) => setTimeout(ok, 2500, ""))]);
+    svg = svg.replace("/*fontes*/", () => fonts);
     return new Promise((resolve, reject) => {
-      const scale = 2;
+      const scale = 1; // 1080 × 1920, o tamanho nativo do story
       const { w: W, h: H } = cardSize(aspect);
       const img = new Image();
       const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
@@ -6516,15 +6490,15 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const yours = medals.filter((m) => m.player);
     const g = yours.filter((m) => m.rank === 1).length, s = yours.filter((m) => m.rank === 2).length, b = yours.filter((m) => m.rank === 3).length;
     const teamRes = (state.results.teamFinal || []).slice(0, 3);
-    const rows = teamRes.length ? teamRes.map((r) => ({ name: displayTeamName(r.team), sub: countryName(r.team.federation), score: formatScore(r.total) }))
-      : (state.results.aaFinal || []).slice(0, 3).map((r) => ({ name: r.athlete.name, sub: countryName(r.athlete.country), score: formatScore(r.total) }));
+    const rows = teamRes.length ? teamRes.map((r) => ({ name: displayTeamName(r.team), sub: countryName(r.team.federation), score: formatScore(r.total), player: r.team.isPlayer }))
+      : (state.results.aaFinal || []).slice(0, 3).map((r) => ({ name: r.athlete.name, sub: countryName(r.athlete.country), score: formatScore(r.total), player: r.athlete.isPlayerAthlete }));
     const svg = svgCardMarkup({
       kicker: competitionName(), title: t("medalTable"), subtitle: `${state.teamName} · ${countryName(state.federation)}`,
-      sectionLabel: teamRes.length ? t("phaseTeam") : "ALL-AROUND",
+      sectionLabel: teamRes.length ? t("phaseTeam") : t("aaButton"),
       medalLabel: t("yourMedals"), medals: { g, s, b },
       rows,
       statLine: leader ? `${({ "pt-BR": "Líder do quadro", en: "Table leader", es: "Líder del medallero" })[state.lang] || "Líder"}: ${countryName(leader.country)}` : "",
-      footer: "gymgames · simulação olímpica",
+      footer: "marcuscattem.github.io/gymgames",
       aspect
     });
     return { svg, aspect, filename: `gymgames-${state.competition}-${aspect.replace(":", "x")}-${Date.now()}.png` };
@@ -6542,12 +6516,12 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const battle = state.results.battle;
     const mode = battle.battleMode || "royale";
     const finalRows = battle.stages[battle.stages.length - 1].rows.slice(0, 3);
-    const rows = finalRows.map((r) => ({ name: displayTeamName(r.team), sub: `${formatScore(r.points)} ${t("battlePoints")}`, score: String(r.rank) }));
+    const rows = finalRows.map((r) => ({ name: displayTeamName(r.team), sub: t("battlePoints"), score: formatScore(r.points), player: r.team.isPlayer }));
     const svg = svgCardMarkup({
       kicker: battleFormatLabel(mode), title: t("battleChampion"), subtitle: displayTeamName(battle.champion.team),
       sectionLabel: t(battle.stages[battle.stages.length - 1].titleKey), rows,
-      statLine: `${t("battleTeams")}: ${BATTLE_CONFIG.teamCount} → 1`,
-      footer: mode === "royale" ? "64 → 12 → 4 → 1" : battleModeLabel(mode),
+      statLine: `${mode === "royale" ? "64 → 12 → 4 → 1" : battleModeLabel(mode)}`,
+      footer: "marcuscattem.github.io/gymgames",
       aspect
     });
     return { svg, aspect, filename: `gymgames-battle-${mode}-${aspect.replace(":", "x")}-${Date.now()}.png` };
