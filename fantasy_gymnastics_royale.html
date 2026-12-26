@@ -7,7 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Saira+Condensed:wght@500;600;700;800;900&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <meta name="theme-color" content="#0e6d66">
   <style>
     :root {
       color-scheme: light;
@@ -657,6 +660,9 @@
     .quiz .quiz-opts-text .quiz-opt { font-size:13.5px; line-height:1.4; min-height:54px; }
     @media (max-width:560px) { .quiz-home .btn { width:100%; } .quiz-video { margin-top:8px; } .quiz-score { font-size:56px; } }
   </style>
+  <link rel="stylesheet" href="extras/extras.css">
+  <!-- Gerado: ao usar uma classe Tailwind nova, rode o comando descrito em PLANO-DE-ACAO.md. Deve ficar por último. -->
+  <link rel="stylesheet" href="vendor/tailwind.css">
 </head>
 <body>
 <div class="shell">
@@ -679,6 +685,7 @@
           <option value="es">Español</option>
         </select>
         <button id="codexButton" class="btn btn-secondary btn-icon" data-act="openCodex" title="Código de Pontuação" aria-label="Código de Pontuação"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h6M9 12h4"/></svg></button>
+        <button id="soundButton" class="btn btn-secondary btn-icon" data-act="toggleSound"></button>
         <button id="themeButton" class="btn btn-secondary btn-icon" title="Alternar tema" aria-label="Alternar tema"></button>
       </div>
     </div>
@@ -690,9 +697,14 @@
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="achWrap" class="ach-wrap" role="status" aria-live="polite"></div>
-  <script src="codigo-data.js?v=wag-2026-10"></script>
-  <script src="quiz-video-catalog.js?v=wag-2026-10"></script>
+  <script src="codigo-data.js?v=extras-2026-12b"></script>
+  <script src="quiz-video-catalog.js?v=extras-2026-12b"></script>
   <script src="catalogo-movimentos.js"></script>
+  <script src="vendor/ts-fsrs.umd.js"></script>
+  <script src="vendor/minisearch.umd.js"></script>
+  <script src="vendor/confetti.browser.js"></script>
+  <script src="extras/i18n.js"></script>
+  <script src="extras/extras.js"></script>
   <script>
 /* GymGames — engine v3 (2026-11): Código de Pontuação FIG 2025-2028 integrado (regras, elementos, desafio, montador), tática da equipe, bônus de cravada GAM.
    Antes: engine v2
@@ -2771,6 +2783,10 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   let app;
 
   /* ---------- helpers ---------- */
+  /* Gancho para extras/extras.js: devolve "" se o módulo faltar ou falhar, sem interromper o jogo. */
+  function fx(name, ...args) {
+    try { return window.GymExtras?.[name]?.(...args) ?? ""; } catch (e) { console.warn("extras:", name, e); return ""; }
+  }
   function icon(name, cls = "") {
     return `<svg class="${cls}" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">${ICONS[name] || ""}</svg>`;
   }
@@ -2851,6 +2867,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     if (footer) footer.textContent = pack.footer;
     if (language) { language.value = state.lang; language.title = t("languageLabel"); language.setAttribute("aria-label", t("languageLabel")); }
     if (theme) { theme.title = t("themeToggle"); theme.setAttribute("aria-label", t("themeToggle")); }
+    fx("chrome");
   }
   function setLanguage(lang) {
     if (!I18N[lang]) return;
@@ -2859,6 +2876,8 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   }
   function renderCurrentView() {
     if (state.view === "codex") return renderCodex();
+    if (state.view === "career") return renderCareer();
+    if (state.view === "camera") return fx("cameraView");
     if (state.view === "draft") renderDraftBoard();
     else if (state.view === "battleDraft") renderBattleDraft();
     else if (state.view === "battle" && state.results.battle) renderBattleResults();
@@ -3490,6 +3509,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
               </div>
               <div class="flex flex-wrap gap-2 mt-3"><span class="chip">${t("quizType_name")}</span><span class="chip">${t("quizType_rule")}</span><span class="chip">${quizTypeLabel("video")}</span></div>
             </div>
+            ${fx("homeCards")}
             ${arenaArt()}
             <button class="codex-card" data-act="openCodex">
               <span class="codex-card-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h6M9 12h4"/></svg></span>
@@ -4272,6 +4292,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const battle = state.results.battle;
     const mode = battle.battleMode || "royale";
     const champion = battle.champion;
+    if (champion.team.isPlayer) fx("celebrate", battle, 1);
     const playerRows = battle.stages.map((stage) => ({ stage, row: stage.rows.find((r) => r.team.isPlayer) })).filter((item) => item.row);
     app.innerHTML = `
       <section class="screen">
@@ -5564,6 +5585,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const prevLeaderId = prevLeader && prevLeader.val > 0 ? prevLeader.td.team.id : null;
     recordLiveRoutine(r);
     addRoutineComment(r, prevLeaderId);
+    fx("routine", r);
     updateLive();
     scheduleLiveTick();
   }
@@ -5833,6 +5855,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   function renderTeamFinal() {
     state.view = "team";
     const results = state.results.teamFinal;
+    fx("celebrate", results, results.findIndex((r) => r.team.isPlayer) + 1);
     app.innerHTML = `
       <section class="screen"><div class="grid gap-4">
         <div class="panel p-4 md:p-5">${progress("team")}
@@ -5865,6 +5888,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   }
   function renderAAFinal() {
     state.view = "aa"; const results = state.results.aaFinal;
+    fx("celebrate", results, results.findIndex((r) => r.athlete.isPlayerAthlete) + 1);
     app.innerHTML = `
       <section class="screen"><div class="grid gap-4">
         <div class="panel p-4 md:p-5">${progress("aa")}
@@ -5934,6 +5958,8 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   }
   function renderAppFinals() {
     state.view = "apps";
+    const bestRank = Math.min(...apps().map((ap) => state.results.appFinals[ap.id].findIndex((r) => r.athlete.isPlayerAthlete) + 1).filter(Boolean));
+    fx("celebrate", state.results.appFinals, bestRank);
     app.innerHTML = `
       <section class="screen"><div class="grid gap-4">
         <div class="panel p-4 md:p-5">${progress("apps")}
@@ -6591,6 +6617,8 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
           </div>
         </div>
 
+        ${fx("evolution", c.log)}
+        ${fx("dataPanel")}
         <section class="panel p-4">
           <h2 class="section-title mb-3">${icon("star")} ${t("careerAthletes")}</h2>
           ${topAthletes.length ? `<div class="table-wrap"><table><thead><tr><th>${t("gymnast")}</th><th>${t("country")}</th><th class="num">${t("careerRoutines")}</th><th class="num">${t("careerAvg")}</th><th class="num">${t("careerBest")}</th><th class="num">${t("medal")}</th></tr></thead><tbody>
@@ -6787,7 +6815,8 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   function codePts(a, row) { return a === "VT" ? Number(row[2]) || 0 : (LETTER_PTS[row[2]] || 0); }
   function codeAppObj(g, a) { return APPARATUS[g].find((x) => x.id === a.toLowerCase()); }
   function codeAppName(g, a) { const o = codeAppObj(g, a); return o ? appName(o) : a; }
-  function codeGroupName(g, a, grp) { return (CODE?.groups?.[g]?.[a]?.[grp]) || `Grupo ${grp}`; }
+  const codeI18n = () => window.GymI18nExtra?.[state.lang];
+  function codeGroupName(g, a, grp) { return codeI18n()?.groups[g]?.[a]?.[grp] || (CODE?.groups?.[g]?.[a]?.[grp]) || `Grupo ${grp}`; }
   function codePickKey() { return `${codex.gender}-${codex.app}`; }
   function codePicks() { return codex.picks[codePickKey()] || (codex.picks[codePickKey()] = []); }
   function valueBadge(a, row) {
@@ -6809,7 +6838,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     hideToast();
     const el = document.getElementById("phaseLabel");
     if (el) el.innerHTML = `${icon("check")} ${t("codexTitle")}`;
-    const tabs = [["rules", t("codexTabRules")], ["elements", t("codexTabElements")], ["videos", state.lang === "en" ? "Videos" : "Vídeos"], ["quiz", t("codexTabQuiz")], ["builder", t("codexTabBuilder")]];
+    const tabs = [["rules", t("codexTabRules")], ["elements", t("codexTabElements")], ["videos", state.lang === "en" ? "Videos" : "Vídeos"], ["quiz", t("codexTabQuiz")], ["study", fx("tabLabel")], ["builder", t("codexTabBuilder")]].filter(([, label]) => label);
     app.innerHTML = `
       <section class="screen codex">
         <div class="panel p-4 md:p-6">
@@ -6840,6 +6869,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     if (codex.tab === "elements") return codexElements(false);
     if (codex.tab === "videos") return `${videoFilters()}<input id="videoSearch" class="input" type="search" aria-label="${t("codexSearch")}" placeholder="${t("codexSearch")}" value="${escapeHTML(codex.videoQuery || "")}"><div id="videoResults">${movementVideos()}</div>`;
     if (codex.tab === "quiz") return codexQuiz();
+    if (codex.tab === "study") return fx("studyBody");
     return codexBuilder();
   }
   function codexGenderApps(allowVault = true) {
@@ -6854,11 +6884,12 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
       </div>`;
   }
   function codexRules() {
+    const rules = codeI18n()?.rules || CODEX_RULES;
     const block = (title, groups, open) => `<h2 class="codex-h2">${title}</h2>${groups.map(([name, items], i) => `<details class="rule-card" ${open && i === 0 ? "open" : ""}><summary>${escapeHTML(name)}</summary><ul>${items.map((x) => `<li>${escapeHTML(x)}</li>`).join("")}</ul></details>`).join("")}`;
     return `<div class="codex-rules">
-      <div>${block(t("codexCommon"), CODEX_RULES.common, true)}</div>
-      <div>${block(t("femaleGym"), CODEX_RULES.WAG)}</div>
-      <div>${block(t("maleGym"), CODEX_RULES.MAG)}</div>
+      <div>${block(t("codexCommon"), rules.common, true)}</div>
+      <div>${block(t("femaleGym"), rules.WAG)}</div>
+      <div>${block(t("maleGym"), rules.MAG)}</div>
     </div>
     <p class="codex-note">${t("codexSource")}</p>`;
   }
@@ -6878,7 +6909,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const rows = codexFiltered();
     const builder = codex.tab === "builder";
     const picks = builder ? new Set(codePicks()) : null;
-    if (!rows.length) return `<p class="ded-empty">${t("codexEmpty")}</p>`;
+    if (!rows.length) return `<p class="ded-empty">${t("codexEmpty")}</p>${fx("suggest", codex.q)}`;
     let lastGroup = null;
     const html = rows.slice(0, codex.limit).map((r) => {
       const head = r[1] !== lastGroup ? `<li class="el-group">${escapeHTML(codeGroupName(codex.gender, codex.app, r[1]))}</li>` : "";
@@ -7032,8 +7063,9 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   }
   function quizSaveCfg() { try { localStorage.setItem(QUIZ_CFG_KEY, JSON.stringify(quizCfg())); } catch (e) {} }
   function quizBest() { try { return Number(localStorage.getItem(CODEX_BEST_KEY)) || 0; } catch (e) { return 0; } }
-  function quizPick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
-  function quizShuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  let quizRng = Math.random; // trocado por um gerador com semente no Desafio do Dia
+  function quizPick(arr) { return arr[Math.floor(quizRng() * arr.length)]; }
+  function quizShuffle(arr) { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(quizRng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function codeFigure(g, row, vi, cls = "") {
     const r = row[7] && row[7][vi]; if (!r) return "";
     const [x, y, w, h] = r;
@@ -7083,9 +7115,9 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     return embed ? `https://www.youtube-nocookie.com/embed/${video.youtubeId}?start=${start}${end > start ? "&end=" + end : ""}` :
       `https://www.youtube.com/watch?v=${video.youtubeId}&t=${start}s`;
   }
-  function elementVideoLinks(row) {
+  function elementVideoLinks(row, g = codex.gender, a = codex.app) {
     const videos = (window.GYM_SKILL_VIDEOS || []).filter((video) =>
-      video.gender === codex.gender && video.apparatus === codex.app && video.code === row[0]);
+      video.gender === g && video.apparatus === a && video.code === row[0]);
     if (!videos.length) return "";
     return catalogPlayer(videos.map((video, i) => catalogClipButton(video, i,
       elementDescription(row).split(" // ")[video.variant || 0])).join(""));
@@ -7178,7 +7210,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
           ask: kind === "description" ? qw("askVideo") : kind === "name" ? t("quizAskName") :
             ({ "pt-BR": "Qual é o nome e a dificuldade do movimento?", en: "What are the name and difficulty of this skill?", es: "¿Cuál es el nombre y la dificultad del movimiento?" })[state.lang],
           options: options.map((entry) => ({ text: label(entry) })), answer: options.indexOf(e),
-          info: quizLabel(e), reveal: e.text };
+          info: quizLabel(e), reveal: e.text, el: e };
       }
     }
     return null;
@@ -7189,7 +7221,8 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     if (type === "rule") {
       const free = quizRulePool().filter((r) => !used.has("rule-" + r.id)); if (!free.length) return null;
       const r = quizPick(free); used.add("rule-" + r.id);
-      return { type, ask: t("quizAskRule"), text: r.q[0], options: r.q[1].map((o) => ({ text: o })), answer: r.q[2], info: "" };
+      const [ruleText, ruleOpts] = codeI18n()?.quiz[r.id] || r.q;
+      return { type, ask: t("quizAskRule"), text: ruleText, options: (ruleOpts.length ? ruleOpts : r.q[1]).map((o) => ({ text: o })), answer: r.q[2], info: "" };
     }
     if (!pool.length) return null;
     let candidates = pool;
@@ -7237,7 +7270,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
         q = { type, ask: qw("askCompare"), options: opts.map((o) => ({ text: o.text })), answer: opts.indexOf(e) };
       }
       if (!q) continue;
-      used.add(key); q.sub = quizLabel(e); q.info = quizInfo(e); q.reveal = e.text;
+      used.add(key); q.sub = quizLabel(e); q.info = quizInfo(e); q.reveal = e.text; q.el = e;
       return q;
     }
     return null;
@@ -7265,13 +7298,15 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     const q = Q.qs[Q.i]; Q.picked = n; q._ok = n === q.answer;
     if (q._ok) { Q.streak++; Q.bestStreak = Math.max(Q.bestStreak, Q.streak); Q.score += 100 + (Q.streak - 1) * 25; }
     else Q.streak = 0;
+    fx("answered", Q, q);
     const y = window.scrollY; refreshCodexBody(); window.scrollTo(0, y);
   }
   function quizNext() {
     const Q = codex.quiz; if (!Q || Q.done || Q.picked == null) return;
     if (Q.i >= Q.qs.length - 1) {
       Q.done = true;
-      if (Q.score > quizBest()) { try { localStorage.setItem(CODEX_BEST_KEY, String(Q.score)); } catch (e) {} Q.record = true; }
+      if (!Q.daily && !Q.duel && Q.score > quizBest()) { try { localStorage.setItem(CODEX_BEST_KEY, String(Q.score)); } catch (e) {} Q.record = true; }
+      fx("quizDone", Q);
     } else { Q.i++; Q.picked = null; }
     refreshCodexBody(); resetScrollSoon();
   }
@@ -7296,18 +7331,20 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
   function codexQuiz() {
     const Q = codex.quiz;
     if (!Q) return quizSetup();
+    if (Q.done && Q.daily) return fx("dailyResult", Q);
+    if (Q.done && Q.duel) return fx("duelResult", Q);
     if (Q.done) {
       const right = Q.qs.filter((q) => q._ok).length;
       return `<div class="quiz-intro"><div class="quiz-score">${Q.score}</div><h2 class="display text-2xl">${Q.record ? t("quizRecord") : t("quizDone")}</h2><p class="sub">${t("quizSummary", { right, total: Q.qs.length, streak: Q.bestStreak })}</p><div class="quiz-best">${t("quizBest")}: <b>${quizBest()}</b></div><div class="grid gap-2 w-full" style="max-width:340px"><button class="btn btn-primary" data-act="quizStart">${icon("play")} ${t("quizAgain")}</button><button class="btn btn-secondary" data-act="quizConfig">${t("quizConfig")}</button></div></div>`;
     }
     const q = Q.qs[Q.i], answered = Q.picked != null, figOpts = q.type === "figure";
-    const media = q.video ? `<div class="quiz-video"><iframe src="${escapeHTML(skillVideoUrl(q.video, true))}" title="Vídeo de execução do elemento" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="quiz-credit">${qw("source")}: <a href="${escapeHTML(q.video.skillUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(q.video.source || "UpGrade Gymnastics")}</a> · <a href="${escapeHTML(skillVideoUrl(q.video))}" target="_blank" rel="noopener noreferrer">${qw("original")}</a></p>` : "";
-    return `<div class="quiz"><div class="quiz-bar"><span>${t("quizQuestion", { n: Q.i + 1, total: Q.qs.length })}</span><span class="quiz-pts">${Q.score} pt${Q.streak > 1 ? ` · ${t("quizStreak", { n: Q.streak })}` : ""}</span></div>
+    const media = q.video ? `<div class="quiz-video"><iframe src="${escapeHTML(skillVideoUrl(q.video, true))}" title="${quizTypeLabel("video")}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div><p class="quiz-credit">${qw("source")}: <a href="${escapeHTML(q.video.skillUrl)}" target="_blank" rel="noopener noreferrer">${escapeHTML(q.video.source || "UpGrade Gymnastics")}</a> · <a href="${escapeHTML(skillVideoUrl(q.video))}" target="_blank" rel="noopener noreferrer">${qw("original")}</a></p>` : "";
+    return `<div class="quiz">${fx("quizBanner", Q)}<div class="quiz-bar"><span>${t("quizQuestion", { n: Q.i + 1, total: Q.qs.length })}</span><span class="quiz-pts">${Q.score} pt${Q.streak > 1 ? ` · ${t("quizStreak", { n: Q.streak })}` : ""}</span></div>
       <div class="progress quiz-prog" style="grid-template-columns:repeat(${Q.qs.length},minmax(0,1fr))">${Q.qs.map((x, i) => `<span class="step ${i < Q.i || (i === Q.i && answered) ? (x._ok ? "done" : "miss") : ""} ${i === Q.i && !answered ? "active" : ""}"></span>`).join("")}</div>
       <p class="kicker mt-4">${q.sub ? escapeHTML(q.sub) + " — " : ""}${escapeHTML(q.ask)}</p>
       ${media}${q.fig ? `<div class="qimg-wrap">${q.fig}</div>` : ""}${q.text ? `<h2 class="quiz-text">${escapeHTML(q.text)}</h2>` : ""}
       <div class="quiz-opts ${figOpts ? "quiz-opts-fig" : q.big ? "" : "quiz-opts-text"}">${q.options.map((o, i) => `<button class="quiz-opt ${answered ? (i === q.answer ? "right" : i === Q.picked ? "wrong" : "dim") : ""}" data-act="quizAnswer" data-val="${i}" ${answered ? "disabled" : ""}>${o.fig || escapeHTML(o.text)}</button>`).join("")}</div>
-      ${answered ? `<div class="quiz-feedback ${q._ok ? "ok" : "no"}"><b>${q._ok ? t("quizRight") : t("quizWrongShort")}</b>${q.reveal ? `<span>${escapeHTML(q.reveal)}</span>` : ""}${q.info ? `<span>${escapeHTML(q.info)}</span>` : ""}</div><button class="btn btn-primary w-full mt-3" data-act="quizNext">${icon("arrow")} ${Q.i >= Q.qs.length - 1 ? t("quizFinish") : t("quizNext")}</button>` : ""}
+      ${answered ? `<div class="quiz-feedback ${q._ok ? "ok" : "no"}"><b>${q._ok ? t("quizRight") : t("quizWrongShort")}</b>${q.reveal ? `<span>${escapeHTML(q.reveal)}</span>` : ""}${q.info ? `<span>${escapeHTML(q.info)}</span>` : ""}${fx("queuedNote", q)}</div><button class="btn btn-primary w-full mt-3" data-act="quizNext">${icon("arrow")} ${Q.i >= Q.qs.length - 1 ? t("quizFinish") : t("quizNext")}</button>` : ""}
     </div>`;
   }
   function quizToggle(list, k) { const i = list.indexOf(k); if (i >= 0) list.splice(i, 1); else list.push(k); quizSaveCfg(); refreshCodexBody(); }
@@ -7404,7 +7441,7 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
       codexTitle: "Código de Puntuación", codexBack: "Volver", codexTabRules: "Reglas", codexTabElements: "Elementos", codexTabQuiz: "Desafío", codexTabBuilder: "Armador"
     }
   };
-  Object.keys(MOD_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], MOD_I18N[lang]); });
+  Object.keys(MOD_I18N).forEach((lang) => { if (I18N[lang]) Object.assign(I18N[lang], MOD_I18N[lang], window.GymI18nExtra?.[lang]?.ui); });
 
   /* ================= NARRAÇÃO · feitos reais dos atletas =================
      [atleta, ano do card ("Todos" = qualquer), competição ("" = qualquer; "olympics" | "panamerican"), texto].
@@ -7532,10 +7569,14 @@ M,Erick Lopez,CUB,2023,5,8.7,5.2,8.1,N/A,N/A,N/A,N/A,4.9,7.8,4.8,8,5.2,8.05,5.1,
     if (themeBtn) themeBtn.addEventListener("click", toggleTheme);
     const langSel = document.getElementById("languageSelect");
     if (langSel) langSel.addEventListener("change", (e) => setLanguage(e.target.value));
+    fx("install", { state, codex, ACTIONS, CODE, CODE_APPS, icon, escapeHTML, showToast, setPhase, t, competitionName, renderCurrentView, openCodex, refreshCodexBody,
+      codeRows, codeFigure, codeGroupName, valueBadge, codexGenderApps, elementDescription, elementVideoLinks, normalizeElementSearch,
+      quizCfg, quizAllApps, quizPool, quizMake, quizLabel, setQuizRng: (rng) => { quizRng = rng; } });
     applyTheme(getInitialTheme());
     if (langSel) langSel.value = state.lang;
     updateChrome();
     renderSetup();
+    fx("ready");
     return true;
   }
 
