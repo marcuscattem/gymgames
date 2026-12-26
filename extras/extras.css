@@ -1,0 +1,29 @@
+.ex-home { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.ex-card { display:flex; flex-direction:column; gap:6px; text-align:left; min-width:0; padding:14px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow-sm); }
+.ex-card:hover { border-color:var(--accent); }
+.ex-title { display:flex; align-items:center; gap:7px; font-family:var(--disp); font-weight:800; font-size:19px; line-height:1.1; }
+.ex-title svg { flex:0 0 auto; color:var(--accent); }
+.ex-go { margin-top:auto; font-size:13px; font-weight:800; color:var(--accent); }
+.st-scope { margin-top:12px; }
+.st-stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; margin-top:12px; }
+.st-stats small { font-size:.6em; color:var(--muted); }
+.st-bar { display:flex; height:6px; margin-top:10px; border-radius:99px; overflow:hidden; background:var(--surface-3); }
+.st-bar .k { background:var(--good); } .st-bar .s { background:var(--accent-3); }
+.st-card { max-width:640px; margin:18px auto 0; }
+.st-figs { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.st-figs .qimg-wrap { flex:1 1 220px; }
+.st-ask { margin:14px 0; text-align:center; font-weight:800; }
+.st-answer { display:flex; gap:12px; margin:14px 0; padding:14px; border:1px solid var(--line); border-radius:var(--radius-sm); background:var(--surface-2); }
+.st-grades { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.st-grades .btn { flex-direction:column; gap:3px; padding:9px 4px; background:var(--surface-2); border-color:var(--line); }
+.st-grades small { font-size:12px; font-weight:600; color:var(--muted); }
+.st-grades .st-g1 span { color:var(--bad); } .st-grades .st-g3 { border-color:var(--accent); } .st-grades .st-g3 span { color:var(--accent); }
+.st-grid { font-size:26px; letter-spacing:3px; }
+.ex-hit { width:100%; text-align:left; }
+.ex-hit:hover { border-color:var(--accent); }
+@media (max-width:420px) {
+  #phaseLabel { display:none; }
+  .topbar-ctl { gap:5px; }
+  .topbar-ctl .language-select { width:66px; padding-inline:6px 2px; }
+  .topbar-ctl .btn-icon { width:40px; min-width:40px; flex-basis:40px; }
+}

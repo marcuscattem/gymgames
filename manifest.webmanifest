@@ -1,0 +1,16 @@
+{
+  "name": "GymGames",
+  "short_name": "GymGames",
+  "description": "Simulador de ginástica artística, quiz e treino do Código de Pontuação FIG.",
+  "lang": "pt-BR",
+  "start_url": "./fantasy_gymnastics_royale.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2efe6",
+  "theme_color": "#0e6d66",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
