@@ -1,19 +1,17 @@
 /* Modo offline do GymGames.
    Páginas e código: rede primeiro, cache como reserva (publicar uma versão nova nunca exige limpar cache).
-   Figuras do Código: cache primeiro (não mudam). Tailwind e fontes: cache imediato, atualizado em segundo plano. */
+   Figuras do Código: cache primeiro (não mudam). Fontes: cache imediato, atualizado em segundo plano. */
 const APP = "gymgames-app-v1", IMG = "gymgames-img-v1", CDN = "gymgames-cdn-v1";
 const SHELL = [
   "./", "index.html", "fantasy_gymnastics_royale.html", "codigo-data.js", "quiz-video-catalog.js", "catalogo-movimentos.js",
-  "extras/extras.js", "extras/extras.css", "vendor/ts-fsrs.umd.js", "vendor/minisearch.umd.js", "vendor/confetti.browser.js", "vendor/zzfx.js",
+  "extras/extras.js", "extras/i18n.js", "extras/camera.js", "extras/extras.css", "vendor/tailwind.css", "vendor/driver.css", "vendor/driver.iife.js", "vendor/ts-fsrs.umd.js", "vendor/minisearch.umd.js", "vendor/confetti.browser.js", "vendor/zzfx.js",
   "manifest.webmanifest", "icons/icon-192.png"
 ];
-const CDN_HOSTS = ["cdn.tailwindcss.com", "fonts.googleapis.com", "fonts.gstatic.com"];
+const CDN_HOSTS = ["fonts.googleapis.com", "fonts.gstatic.com"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil((async () => {
     await (await caches.open(APP)).addAll(SHELL);
-    // Sem o Tailwind o layout offline quebra; guarda já na primeira visita, sem impedir a instalação se falhar.
-    try { const url = "https://cdn.tailwindcss.com/"; await (await caches.open(CDN)).put(url, await fetch(url, { mode: "no-cors" })); } catch (_) {}
     self.skipWaiting();
   })());
 });
